@@ -1,106 +1,94 @@
-🎉 Mini Event Platform (MERN Stack)
 
-A full-stack web application that allows users to create, view, and RSVP to events with strict capacity control, secure authentication, and image uploads, built using the MERN stack.
+# Event Platform — MERN Stack
 
-🛠 Tech Stack
-Frontend
+A production-ready full-stack Event Platform built using the MERN stack (MongoDB, Express, React, Node.js).
+The platform enables user authentication, event creation, image uploads, and a concurrency-safe RSVP system
+with strict capacity enforcement.
 
-React (Vite)
+---
 
-React Router
+## 🌐 Live Application
 
-Axios
+Frontend (Vercel):
+https://event-platform-886d.vercel.app/login
 
-CSS (Custom UI)
+Backend (Render):
+https://event-platform-n07t.onrender.com
 
-Backend
+---
 
-Node.js
+## 📂 Repository Structure
 
-Express.js
+Event-Platform/
+├── client/        # React (Vite) Frontend
+├── server/        # Node.js + Express Backend
+├── .gitignore
+└── README.md
 
-MongoDB (Atlas)
+---
 
-Mongoose
+## 🛠 Tech Stack
 
-JWT Authentication
+### Frontend
+- React (Vite)
+- React Router
+- Axios
+- Custom CSS (Responsive UI)
 
-Multer + Cloudinary (Image Upload)
+### Backend
+- Node.js
+- Express.js
+- MongoDB Atlas
+- Mongoose
+- JWT Authentication
+- bcrypt
+- Multer + Cloudinary
 
-Deployment
+### Deployment
+- Frontend: Vercel
+- Backend: Render
+- Database: MongoDB Atlas
+- Image Storage: Cloudinary
 
-Frontend: Vercel / Netlify
+---
 
-Backend: Render / Railway
+## ✨ Features
 
-Database: MongoDB Atlas
+### 🔐 Authentication
+- Register & Login
+- JWT-based authentication
+- bcrypt password hashing
+- Proper error handling
 
-Image Storage: Cloudinary
+### 📅 Event Management
+- Create events with title, description, date, location, capacity & image
+- View all events
+- Delete events (creator only)
 
-✨ Features
-🔐 Authentication
+### 🙋 RSVP System
+- Join / Leave events
+- No duplicate RSVPs
+- Capacity strictly enforced
+- Concurrency-safe logic
 
-User Registration & Login
+### 🖼 Image Uploads
+- Cloudinary-based image storage
+- Only image URLs stored in MongoDB
 
-JWT-based stateless authentication
+### 👤 Dashboard
+- Events created by user
+- Events user is attending
 
-Secure password hashing using bcrypt
+### 📱 UI / UX
+- Responsive layout
+- Protected routes
+- Clean, professional design
 
-📅 Event Management
+---
 
-Create events with:
+## ⚙️ RSVP Capacity & Concurrency Handling
 
-Title
-
-Description
-
-Date & Time
-
-Location
-
-Capacity
-
-Image upload
-
-View all upcoming events
-
-Only creators can delete their own events
-
-🙋 RSVP System (Core Logic)
-
-Join & Leave events
-
-Strict capacity enforcement
-
-Concurrency-safe RSVP handling
-
-No duplicate RSVPs per user
-
-🖼 Image Upload
-
-Event images uploaded to Cloudinary
-
-Only image URLs stored in MongoDB
-
-Images displayed on event cards
-
-👤 User Dashboard
-
-View events created by the user
-
-View events the user is attending
-
-📱 Responsive UI
-
-Mobile-friendly design
-
-Clean, professional card-based layout
-
-Animated Login & Register screens
-
-⚙️ RSVP Capacity & Concurrency Handling (Important)
-
-To prevent overbooking, RSVP logic uses atomic MongoDB updates with $expr.
+MongoDB atomic updates are used to avoid race conditions during simultaneous RSVPs.
 
 Event.findOneAndUpdate(
   {
@@ -113,130 +101,123 @@ Event.findOneAndUpdate(
     $inc: { attendeesCount: 1 }
   },
   { new: true }
-)
+);
 
-✅ This ensures:
+✔ Prevents overbooking  
+✔ Ensures one RSVP per user  
+✔ No locks or transactions required  
 
-No race conditions
+---
 
-No exceeding event capacity
+## 🧪 API Endpoints
 
-No duplicate RSVPs
+### Auth
+- POST /api/auth/register
+- POST /api/auth/login
 
-📂 Folder Structure
-mini-event-platform/
-├── client/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── api.js
-│   │   └── App.jsx
-│
-├── server/
-│   ├── src/
-│   │   ├── routes/
-│   │   ├── models/
-│   │   ├── middleware/
-│   │   └── config/
-│   ├── server.js
-│   └── .env
+### Events
+- POST /api/events
+- GET /api/events
+- POST /api/events/:id/rsvp
+- DELETE /api/events/:id/rsvp
+- DELETE /api/events/:id
 
-🧪 API Endpoints
-Auth
+### Dashboard
+- GET /api/events/me/created
+- GET /api/events/me/attending
 
-POST /api/auth/register
+---
 
-POST /api/auth/login
+## ▶️ How to Run the Project Locally
 
-Events
+### 🔹 Prerequisites
+- Node.js v18+
+- MongoDB Atlas account
+- Cloudinary account
+- Git
 
-POST /api/events (create event with image)
+---
 
-GET /api/events (list events)
+### 🔹 Step 1: Clone the Repository
 
-POST /api/events/:id/rsvp (join)
+git clone https://github.com/<your-username>/Event-Platform.git
+cd Event-Platform
 
-DELETE /api/events/:id/rsvp (leave)
+---
 
-DELETE /api/events/:id (creator only)
+### 🔹 Step 2: Backend Setup
 
-Dashboard
-
-GET /api/events/me/created
-
-GET /api/events/me/attending
-
-🖥 Run Locally
-Backend Setup
 cd server
 npm install
 
+Create a `.env` file inside the `server` folder:
 
-Create .env:
-
-MONGO_URI=your_mongodb_uri
+MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
 CLOUDINARY_URL=cloudinary://<api_key>:<api_secret>@<cloud_name>
 
-
-Run server:
-
+Start backend server:
 npm start
 
-Frontend Setup
+Backend will run at:
+http://localhost:5000
+
+---
+
+### 🔹 Step 3: Frontend Setup
+
+Open a new terminal:
+
 cd client
 npm install
 npm run dev
 
-🔐 Security Highlights
+Frontend will run at:
+http://localhost:5173
 
-JWT authentication for protected routes
+---
 
-Passwords hashed using bcrypt
+### 🔹 Step 4: Configure API URL (Frontend)
 
-Environment variables for secrets
+In `client/.env`:
 
-Cloudinary credentials never exposed to frontend
+VITE_API_URL=http://localhost:5000/api
 
-💼 Interview Highlights (Talking Points)
+Restart frontend after updating env.
 
-Implemented atomic MongoDB operations for concurrency safety
+---
 
-Used Cloudinary + Multer for scalable image handling
+## 🔐 Security Practices
+- JWT-based authentication
+- Password hashing with bcrypt
+- Environment variables for secrets
+- `.env` ignored via `.gitignore`
 
-Clean REST API design
+---
 
-Proper error handling with HTTP status codes
+## 🚀 Deployment Summary
+- Frontend deployed on Vercel
+- Backend deployed on Render
+- MongoDB Atlas for database
+- Cloudinary for image storage
 
-Modular, maintainable project structure
+---
 
-🌱 Future Enhancements
+## 🎯 Interview Highlights
+- Concurrency-safe RSVP logic
+- Scalable image upload using Cloudinary
+- Clean REST API design
+- Production-ready deployment
 
-Search & filter events
+---
 
-AI-generated event descriptions
+## 👨‍💻 Author
 
-Dark mode
+Deepak Ajay Vadde  
+Full-Stack Developer (MERN)
 
-Notifications
+---
 
-Event editing
+## 📌 One-Line Summary
+A production-ready MERN event platform with secure authentication, concurrency-safe RSVP handling, and cloud image uploads.
 
-✅ Submission Checklist
-
- Deployed frontend & backend
-
- GitHub repository with full source code
-
- README with setup & concurrency explanation
-
- All required features implemented
-
-👨‍💻 Author
-
-Surya
-Full Stack Developer | MERN | AWS
-
-🎯 Final Interview One-Liner
-
-I built a full-stack event platform using MERN with secure authentication, concurrency-safe RSVP handling, and cloud-based image uploads, ensuring scalability and data consistency.
